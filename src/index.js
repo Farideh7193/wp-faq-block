@@ -5,7 +5,7 @@ import './editor.scss';
 import metadata from '../block.json';
 import Edit from './edit';
 
-registerBlockType(metadata.name, {
+registerBlockType( metadata.name, {
 	edit: Edit,
 	save: () => null,
-});
+} );

@@ -8,7 +8,11 @@ import {
 	ToolbarButton,
 	ToolbarGroup,
 } from '@wordpress/components';
-import { BlockControls, InspectorControls, useBlockProps } from '@wordpress/block-editor';
+import {
+	BlockControls,
+	InspectorControls,
+	useBlockProps,
+} from '@wordpress/block-editor';
 
 const emptyItem = () => ( { question: '', answer: '' } );
 
@@ -17,7 +21,9 @@ export default function Edit( { attributes, setAttributes } ) {
 	const blockProps = useBlockProps( { className: 'faq-accordion-editor' } );
 
 	const updateItem = ( index, key, value ) => {
-		const next = items.map( ( item, i ) => ( i === index ? { ...item, [ key ]: value } : item ) );
+		const next = items.map( ( item, i ) =>
+			i === index ? { ...item, [ key ]: value } : item
+		);
 		setAttributes( { items: next } );
 	};
 
@@ -49,14 +55,25 @@ export default function Edit( { attributes, setAttributes } ) {
 			<InspectorControls>
 				<PanelBody title={ __( 'Behaviour', 'faq-accordion' ) }>
 					<ToggleControl
-						label={ __( 'Allow multiple open answers', 'faq-accordion' ) }
+						label={ __(
+							'Allow multiple open answers',
+							'faq-accordion'
+						) }
 						help={
 							allowMultiple
-								? __( 'Visitors can expand several answers at once.', 'faq-accordion' )
-								: __( 'Opening one answer closes the others.', 'faq-accordion' )
+								? __(
+										'Visitors can expand several answers at once.',
+										'faq-accordion'
+								  )
+								: __(
+										'Opening one answer closes the others.',
+										'faq-accordion'
+								  )
 						}
 						checked={ allowMultiple }
-						onChange={ ( value ) => setAttributes( { allowMultiple: value } ) }
+						onChange={ ( value ) =>
+							setAttributes( { allowMultiple: value } )
+						}
 					/>
 				</PanelBody>
 				<PanelBody title={ __( 'Structured data', 'faq-accordion' ) }>
@@ -72,14 +89,19 @@ export default function Edit( { attributes, setAttributes } ) {
 			<div { ...blockProps }>
 				{ items.length === 0 && (
 					<p className="faq-accordion-editor__empty">
-						{ __( 'No questions yet. Add the first one.', 'faq-accordion' ) }
+						{ __(
+							'No questions yet. Add the first one.',
+							'faq-accordion'
+						) }
 					</p>
 				) }
 
 				{ items.map( ( item, index ) => (
 					<div className="faq-accordion-editor__item" key={ index }>
 						<div className="faq-accordion-editor__item-header">
-							<span className="faq-accordion-editor__index">{ index + 1 }</span>
+							<span className="faq-accordion-editor__index">
+								{ index + 1 }
+							</span>
 							<div className="faq-accordion-editor__actions">
 								<Button
 									variant="tertiary"
@@ -101,7 +123,10 @@ export default function Edit( { attributes, setAttributes } ) {
 									variant="tertiary"
 									isDestructive
 									onClick={ () => removeItem( index ) }
-									label={ __( 'Remove question', 'faq-accordion' ) }
+									label={ __(
+										'Remove question',
+										'faq-accordion'
+									) }
 									showTooltip
 									icon="trash"
 								/>
@@ -110,12 +135,16 @@ export default function Edit( { attributes, setAttributes } ) {
 						<TextControl
 							label={ __( 'Question', 'faq-accordion' ) }
 							value={ item.question }
-							onChange={ ( value ) => updateItem( index, 'question', value ) }
+							onChange={ ( value ) =>
+								updateItem( index, 'question', value )
+							}
 						/>
 						<TextareaControl
 							label={ __( 'Answer', 'faq-accordion' ) }
 							value={ item.answer }
-							onChange={ ( value ) => updateItem( index, 'answer', value ) }
+							onChange={ ( value ) =>
+								updateItem( index, 'answer', value )
+							}
 							rows={ 3 }
 						/>
 					</div>
