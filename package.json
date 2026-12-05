@@ -1,0 +1,17 @@
+{
+	"name": "faq-accordion-block",
+	"version": "1.0.0",
+	"description": "Accessible FAQ accordion block for WordPress with FAQPage structured data.",
+	"private": true,
+	"license": "MIT",
+	"scripts": {
+		"build": "wp-scripts build",
+		"start": "wp-scripts start",
+		"lint:js": "wp-scripts lint-js src",
+		"lint:css": "wp-scripts lint-style 'src/**/*.scss'",
+		"format": "wp-scripts format src"
+	},
+	"devDependencies": {
+		"@wordpress/scripts": "^30.0.0"
+	}
+}
